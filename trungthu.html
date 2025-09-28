@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Trung Thu</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #000033, #1a0033, #330033);
+        }
+
+        .night-sky {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ----- Hiệu ứng Sao ----- */
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* ----- Mặt Trăng ----- */
+        .moon {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 150px;
+            background-color: #f7f3d7;
+            border-radius: 50%;
+            box-shadow: 0 0 50px #f7f3d7, 0 0 100px #f7f3d7;
+        }
+        .moon::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+        }
+
+        /* ----- Lồng Đèn ----- */
+        .lantern-container {
+            position: absolute;
+            bottom: -200px; /* Bắt đầu từ dưới màn hình */
+            width: 100px;
+            height: 150px;
+            animation: rise 20s linear infinite;
+        }
+
+        .lantern {
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 99, 71, 0.8); /* Màu đỏ cam của lồng đèn */
+            border-radius: 45% 45% 40% 40% / 55% 55% 45% 45%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 99, 71, 0.8), 0 0 40px rgba(255, 99, 71, 0.5);
+        }
+
+        .lantern::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 15px;
+            background-color: #a52a2a;
+            border-radius: 5px;
+        }
+        
+        .lantern::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 20px;
+            background-color: #a52a2a;
+            border-radius: 0 0 5px 5px;
+        }
+        /* Tạo ánh sáng bên trong lồng đèn */
+        .lantern-light {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50%;
+            height: 50%;
+            background-color: #ffdd00;
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: flicker 2s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        /* Animation cho lồng đèn bay lên */
+        @keyframes rise {
+            0% {
+                bottom: -200px;
+                opacity: 0.9;
+                transform: translateX(0) scale(1);
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                bottom: 110%; /* Bay lên cao hơn màn hình */
+                opacity: 0;
+                transform: translateX(50px) scale(0.4); /* Di chuyển ngang và nhỏ dần */
+            }
+        }
+
+        /* ----- Dòng Chữ Chúc Mừng ----- */
+        .greeting {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 3em;
+            font-family: 'Dancing Script', cursive; /* Font chữ nghệ thuật */
+            text-shadow: 0 0 10px #ffc107, 0 0 20px #ffc107;
+            opacity: 0;
+            animation: fadeIn 5s ease-in-out 15s forwards; /* Xuất hiện sau 15 giây */
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="night-sky" id="night-sky">
+    <div class="moon"></div>
+    <div class="greeting">
+        Chúc bạn một mùa Trung Thu vui vẻ!
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sky = document.getElementById('night-sky');
+        const numberOfStars = 200; // Số lượng sao
+        const numberOfLanterns = 10; // Số lượng lồng đèn
+
+        // --- Tạo Sao Ngẫu Nhiên ---
+        for (let i = 0; i < numberOfStars; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            let size = Math.random() * 2;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            // Sao có thời gian nhấp nháy khác nhau để tự nhiên hơn
+            star.style.animationDelay = Math.random() * 5 + 's';
+            sky.appendChild(star);
+        }
+
+        // --- Tạo Lồng Đèn Ngẫu Nhiên ---
+        for (let i = 0; i < numberOfLanterns; i++) {
+            let lanternContainer = document.createElement('div');
+            lanternContainer.className = 'lantern-container';
+
+            let lantern = document.createElement('div');
+            lantern.className = 'lantern';
+
+            let light = document.createElement('div');
+            light.className = 'lantern-light';
+
+            lantern.appendChild(light);
+            lanternContainer.appendChild(lantern);
+            
+            // Vị trí và thời gian xuất hiện ngẫu nhiên
+            lanternContainer.style.left = Math.random() * 90 + '%';
+            lanternContainer.style.animationDuration = (Math.random() * 10 + 15) + 's'; // Thời gian bay từ 15-25 giây
+            lanternContainer.style.animationDelay = Math.random() * 15 + 's'; // Xuất hiện sau 0-15 giây
+            
+            // Kích thước lồng đèn ngẫu nhiên để tạo chiều sâu
+            let scale = Math.random() * 0.5 + 0.7;
+            lanternContainer.style.transform = `scale(${scale})`;
+
+            sky.appendChild(lanternContainer);
+        }
+    });
+</script>
+
+</body>
+</html>
